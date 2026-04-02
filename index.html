@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutu + Nara 💙</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 { color: #87cefa; }
+    .top-title { font-size: 14px; opacity: 0.8; margin-bottom: 10px; }
+
+    p { font-size: 18px; line-height: 1.6; }
+
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: #1e90ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover { background: #187bcd; }
+
+    .hidden { display: none; }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #ffb6c1;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);} 
+      to { opacity: 1; transform: translateY(0);} 
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ETAPA 1 -->
+  <div class="card" id="inicio">
+    <div class="top-title">💙 Surpresa do Tutu 💙</div>
+    <h1>Tenho uma surpresa pra você</h1>
+    <p>Você deseja descobrir?</p>
+    <button onclick="resposta(true)">Sim 💙</button>
+    <button onclick="resposta(false)">Não 😢</button>
+  </div>
+
+  <!-- ETAPA 2 -->
+  <div class="card hidden" id="convite">
+    <div class="top-title">💙 Surpresa do Tutu 💙</div>
+    <h1>Então deixa eu te contar... 💙</h1>
+    <p>
+      Eu pensei em algo especial... algo só nosso.
+      <br><br>
+      Quero viver momentos incríveis com você.
+    </p>
+    <button onclick="aceitarConvite()">Aceitar convite 💙</button>
+  </div>
+
+  <!-- ETAPA 3 -->
+  <div class="card hidden" id="final">
+    <div class="top-title">💙 Surpresa do Tutu 💙</div>
+    <h1>Agora é surpresa revelada 😍</h1>
+    <p>
+      🌴 Destino: <strong>Cumbuco</strong><br>
+      📅 Data: <strong>Junho</strong>
+    </p>
+    <p>
+      Vai ser só nós dois, criando memórias lindas juntos 💙
+    </p>
+    <div class="footer">💙 Tutu + Nara 💙</div>
+  </div>
+
+  <script>
+    function resposta(sim) {
+      if (sim) {
+        document.getElementById('inicio').style.display = 'none';
+        document.getElementById('convite').style.display = 'block';
+      } else {
+        alert('Ahh... depois você descobre então 😢💙');
+      }
+    }
+
+    function aceitarConvite() {
+      document.getElementById('convite').style.display = 'none';
+      document.getElementById('final').style.display = 'block';
+    }
+
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.innerHTML = '💙';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
